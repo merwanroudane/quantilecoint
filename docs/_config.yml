@@ -1,0 +1,20 @@
+# GitHub Pages Configuration
+# Quantilecoint Documentation
+
+title: Quantilecoint
+description: Quantile Cointegrating Regression in Python
+author: Dr. Merwan Roudane
+email: merwanroudane920@gmail.com
+
+# Build settings
+theme: null
+remote_theme: null
+
+# Exclude files
+exclude:
+  - README.md
+  - LICENSE
+  - pyproject.toml
+  - quantilecoint/
+  - examples/
+  - "*.zip"

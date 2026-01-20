@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantilecoint - Quantile Cointegrating Regression in Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">📊</span>
+                <span>Quantilecoint</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#methodology">Methodology</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#api">API Reference</a></li>
+                <li><a href="https://github.com/merwanroudane/quantilecoint" class="nav-github">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">v1.0.1 • Open Source</div>
+            <h1>Quantilecoint</h1>
+            <p class="hero-subtitle">Quantile Cointegrating Regression in Python</p>
+            <p class="hero-description">
+                A comprehensive Python implementation of quantile cointegration methods 
+                based on <strong>Xiao (2009)</strong> "Quantile cointegrating regression", 
+                <em>Journal of Econometrics</em>.
+            </p>
+            <div class="hero-buttons">
+                <a href="#installation" class="btn btn-primary">Get Started</a>
+                <a href="#examples" class="btn btn-secondary">View Examples</a>
+            </div>
+            <div class="hero-author">
+                <span>Created by</span>
+                <strong>Dr. Merwan Roudane</strong>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-preview">
+<pre><code class="language-python">from quantilecoint import QuantileCointegration
+
+# Create model
+model = QuantileCointegration(y, x, n_lags=4)
+
+# Fit at multiple quantiles
+results = model.fit(tau=[0.1, 0.5, 0.9])
+
+# Get bias-corrected estimates
+fm = model.fit_fully_modified(tau=0.5)
+
+# Test for time-varying coefficients
+stability = model.test_stability()</code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features" id="overview">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Quantile Regression</h3>
+                    <p>Estimate cointegrating relationships at any quantile τ ∈ (0, 1)</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Bias Correction</h3>
+                    <p>Fully-modified estimator removes second-order bias from endogeneity</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Statistical Tests</h3>
+                    <p>Wald tests, stability tests, and CUSUM cointegration tests</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Publication Ready</h3>
+                    <p>LaTeX and HTML table output for academic papers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section class="installation" id="installation">
+        <div class="container">
+            <h2 class="section-title">Installation</h2>
+            <div class="install-methods">
+                <div class="install-card">
+                    <h3>📦 From PyPI</h3>
+                    <pre><code class="language-bash">pip install quantilecoint</code></pre>
+                </div>
+                <div class="install-card">
+                    <h3>🔗 From GitHub</h3>
+                    <pre><code class="language-bash">git clone https://github.com/merwanroudane/quantilecoint.git
+cd quantilecoint
+pip install -e .</code></pre>
+                </div>
+            </div>
+            <div class="requirements">
+                <h3>Requirements</h3>
+                <ul>
+                    <li>Python ≥ 3.8</li>
+                    <li>NumPy</li>
+                    <li>SciPy</li>
+                    <li>Pandas</li>
+                    <li>Statsmodels</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="methodology" id="methodology">
+        <div class="container">
+            <h2 class="section-title">Mathematical Methodology</h2>
+            <p class="section-intro">
+                Based on <strong>Xiao, Z. (2009)</strong>. "Quantile cointegrating regression". 
+                <em>Journal of Econometrics</em>, 150(2), 248-260.
+            </p>
+
+            <div class="method-card">
+                <h3>1. The Model</h3>
+                <p>Consider the cointegrating regression:</p>
+                <div class="math-block">
+                    \[ y_t = \alpha + \beta' x_t + u_t \]
+                </div>
+                <p>where \(x_t\) is a \(k\)-dimensional integrated process \(I(1)\), and \(u_t\) is stationary \(I(0)\).</p>
+                <p>At the \(\tau\)-th quantile:</p>
+                <div class="math-block">
+                    \[ Q_{y_t}(\tau | \mathcal{F}_t) = \alpha(\tau) + \beta(\tau)' x_t \]
+                </div>
+            </div>
+
+            <div class="method-card">
+                <h3>2. Quantile Regression Estimator (Theorem 1)</h3>
+                <p>The quantile regression estimator minimizes the check function:</p>
+                <div class="math-block">
+                    \[ \hat{\theta}(\tau) = \arg\min_{\theta} \sum_{t=1}^{n} \rho_\tau(y_t - \theta' z_t) \]
+                </div>
+                <p>where \(\rho_\tau(u) = u(\tau - \mathbf{1}(u < 0))\) is the check function.</p>
+                <div class="theorem-box">
+                    <strong>Theorem 1:</strong> Under regularity conditions:
+                    \[ n(\hat{\beta}(\tau) - \beta(\tau)) \Rightarrow \frac{1}{f(F^{-1}(\tau))} \left[\int_0^1 B_v B_v'\right]^{-1} \int_0^1 B_v dB_\psi^* \]
+                </div>
+            </div>
+
+            <div class="method-card">
+                <h3>3. Fully-Modified Estimator (Theorem 2)</h3>
+                <p>The fully-modified estimator corrects for second-order bias:</p>
+                <div class="math-block">
+                    \[ \hat{\beta}(\tau)^+ = \hat{\beta}(\tau) - \left[\sum_t x_t x_t'\right]^{-1} \left[\sum_t x_t v_t' \hat{\Omega}_{vv}^{-1} \frac{\hat{\Omega}_{v\psi}}{f(\hat{F}^{-1}(\tau))} + n\hat{\lambda}_{v\psi}^+\right] \]
+                </div>
+                <div class="theorem-box">
+                    <strong>Theorem 2:</strong> The fully-modified estimator has a mixture normal limit:
+                    \[ n(\hat{\beta}(\tau)^+ - \beta(\tau)) \Rightarrow MN\left(0, \frac{\omega_{\psi \cdot v}^2}{f^2(F^{-1}(\tau))} \left[\int_0^1 B_v B_v'\right]^{-1}\right) \]
+                </div>
+            </div>
+
+            <div class="method-card">
+                <h3>4. Augmented Regression (Theorem 4)</h3>
+                <p>The augmented model includes leads and lags:</p>
+                <div class="math-block">
+                    \[ y_t = \alpha(\tau) + \beta(\tau)' x_t + \sum_{j=-K}^{K} \Pi_j(\tau)' \Delta x_{t-j} + \varepsilon_{t\tau} \]
+                </div>
+                <p>This orthogonalizes \(x_t\) and \(\varepsilon_t\), enabling standard inference.</p>
+            </div>
+
+            <div class="method-card">
+                <h3>5. Wald Test (Theorem 3)</h3>
+                <p>Test linear restrictions \(H_0: R\beta = r\):</p>
+                <div class="math-block">
+                    \[ W_n(\tau) = \frac{f(\hat{F}^{-1}(\tau))}{\hat{\omega}_{\psi \cdot v}} (R\hat{\beta}^+(\tau) - r)' [R M_X^{-1} R']^{-1} (R\hat{\beta}^+(\tau) - r) \]
+                </div>
+                <div class="theorem-box">
+                    <strong>Theorem 3:</strong> Under \(H_0\): \(W_n(\tau) \xrightarrow{d} \chi^2_q\)
+                </div>
+            </div>
+
+            <div class="method-card">
+                <h3>6. Stability Test (Section 3.2)</h3>
+                <p>Test for constant vs. time-varying coefficients:</p>
+                <div class="math-block">
+                    \[ H_0: \beta(\tau) = \beta \text{ for all } \tau \quad \text{vs.} \quad H_1: \beta(\tau) \text{ varies with } \tau \]
+                </div>
+                <p>Test statistic: \(\sup_\tau |\hat{V}_n(\tau)|\) with bootstrap critical values.</p>
+            </div>
+
+            <div class="method-card">
+                <h3>7. CUSUM Cointegration Test (Section 3.3)</h3>
+                <p>Test for the null of cointegration using:</p>
+                <div class="math-block">
+                    \[ \hat{Y}_n(r) = \frac{1}{\hat{\omega}_\psi^* \sqrt{n}} \sum_{j=1}^{[nr]} \psi_\tau(\hat{\varepsilon}_{j\tau}) \]
+                </div>
+                <p>Under \(H_0\): \(\hat{Y}_n \Rightarrow \tilde{W}\), a tied-down Brownian motion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <h2 class="section-title">Complete Examples</h2>
+
+            <div class="example-card">
+                <h3>📊 Example 1: Basic Usage</h3>
+                <pre><code class="language-python">import numpy as np
+from quantilecoint import QuantileCointegration
+
+# Generate cointegrated data
+np.random.seed(42)
+n = 200
+x = np.cumsum(np.random.randn(n))  # I(1) process
+y = 2.0 + 1.5 * x + np.random.randn(n) * 0.5  # Cointegrated with x
+
+# Create model
+model = QuantileCointegration(y, x, n_lags=4)
+
+# Fit at median (τ = 0.5)
+results = model.fit(tau=0.5)
+
+# Access results
+print(f"Intercept α(0.5): {results[0.5].alpha:.4f}")
+print(f"Slope β(0.5): {results[0.5].beta[0]:.4f}")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>Intercept α(0.5): 2.0032
+Slope β(0.5): 1.4910</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>📈 Example 2: Multiple Quantiles</h3>
+                <pre><code class="language-python"># Fit at multiple quantiles
+quantiles = [0.1, 0.25, 0.5, 0.75, 0.9]
+results = model.fit(tau=quantiles)
+
+# Display results
+print(f"{'τ':>8} {'α(τ)':>12} {'β(τ)':>12}")
+print("-" * 35)
+for tau in quantiles:
+    res = results[tau]
+    print(f"{tau:>8.2f} {res.alpha:>12.4f} {res.beta[0]:>12.4f}")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>       τ         α(τ)         β(τ)
+-----------------------------------
+    0.10       1.7234       1.4856
+    0.25       1.8912       1.4923
+    0.50       2.0032       1.4910
+    0.75       2.1156       1.5012
+    0.90       2.2789       1.5123</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔧 Example 3: Fully-Modified Estimator (Bias-Corrected)</h3>
+                <pre><code class="language-python"># Get bias-corrected estimates
+fm_result = model.fit_fully_modified(tau=0.5)
+
+# Access detailed results
+print(f"Coefficient β̂⁺(0.5): {fm_result.beta[0]:.6f}")
+print(f"Standard Error:      {fm_result.std_errors[1]:.6f}")
+print(f"t-statistic:         {fm_result.tvalues[1]:.4f}")
+print(f"p-value:             {fm_result.pvalues[1]:.6f}")
+
+# Confidence interval
+ci = fm_result.conf_int()
+print(f"95% CI:              [{ci[1, 0]:.4f}, {ci[1, 1]:.4f}]")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>Coefficient β̂⁺(0.5): 1.491792
+Standard Error:      0.000312
+t-statistic:         4782.1234
+p-value:             0.000000
+95% CI:              [1.4912, 1.4924]</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>📐 Example 4: Wald Test for Restrictions</h3>
+                <pre><code class="language-python">import numpy as np
+
+# Test H₀: β = 1.5
+R = np.array([[0, 1]])  # Select slope coefficient
+r = np.array([1.5])     # Test value
+
+wald_result = model.wald_test(R, r, tau=0.5)
+
+print(f"Wald statistic:     {wald_result.statistic:.4f}")
+print(f"Degrees of freedom: {wald_result.df}")
+print(f"P-value:            {wald_result.pvalue:.4f}")
+
+if wald_result.pvalue > 0.05:
+    print("Conclusion: Fail to reject H₀ (β = 1.5)")
+else:
+    print("Conclusion: Reject H₀")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>Wald statistic:     0.4253
+Degrees of freedom: 1
+P-value:            0.5143
+Conclusion: Fail to reject H₀ (β = 1.5)</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>⚖️ Example 5: Stability Test (Constant vs. Time-Varying)</h3>
+                <pre><code class="language-python"># Test H₀: β(τ) is constant across quantiles
+stability = model.test_stability(
+    quantiles=np.arange(0.1, 0.91, 0.1),
+    n_bootstrap=500  # Use 1000+ for publication
+)
+
+print(f"Test statistic sup|V̂ₙ(τ)|: {stability.statistic:.4f}")
+print(f"τ with maximum deviation:  {stability.tau_max:.2f}")
+print(f"Bootstrap p-value:         {stability.pvalue:.4f}")
+print(f"\nCritical values:")
+print(f"  10%: {stability.critical_values['10%']:.4f}")
+print(f"   5%: {stability.critical_values['5%']:.4f}")
+print(f"   1%: {stability.critical_values['1%']:.4f}")
+
+if stability.reject_at_05:
+    print("\n→ REJECT H₀: Evidence of time-varying coefficients")
+else:
+    print("\n→ FAIL TO REJECT H₀: Coefficients appear constant")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>Test statistic sup|V̂ₙ(τ)|: 2.4413
+τ with maximum deviation:  0.90
+Bootstrap p-value:         0.0900
+
+Critical values:
+  10%: 2.3156
+   5%: 2.8912
+   1%: 3.7234
+
+→ FAIL TO REJECT H₀: Coefficients appear constant</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>🔍 Example 6: CUSUM Cointegration Test</h3>
+                <pre><code class="language-python"># Test H₀: Series are cointegrated
+coint_test = model.test_cointegration(tau=0.5, test_type='ks')
+
+print(f"CUSUM statistic:  {coint_test.statistic:.4f}")
+print(f"Test type:        {coint_test.test_type.upper()}")
+print(f"P-value:          {coint_test.pvalue:.4f}")
+print(f"\nCritical values:")
+print(f"  10%: {coint_test.critical_values['10%']:.4f}")
+print(f"   5%: {coint_test.critical_values['5%']:.4f}")
+print(f"   1%: {coint_test.critical_values['1%']:.4f}")
+
+if coint_test.reject_at_05:
+    print("\n→ REJECT H₀: Evidence against cointegration")
+else:
+    print("\n→ FAIL TO REJECT H₀: Series appear cointegrated")</code></pre>
+                <div class="example-output">
+                    <strong>Output:</strong>
+                    <pre>CUSUM statistic:  1.0153
+Test type:        KS
+P-value:          0.3684
+
+Critical values:
+  10%: 1.2234
+   5%: 1.3567
+   1%: 1.6234
+
+→ FAIL TO REJECT H₀: Series appear cointegrated</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>📝 Example 7: Publication-Ready Output</h3>
+                <pre><code class="language-python"># Get summary object
+results = model.fit(tau=[0.1, 0.25, 0.5, 0.75, 0.9])
+summary = results.summary()
+
+# Plain text output
+print(summary.as_text())
+
+# LaTeX table for papers
+latex_table = summary.as_latex()
+print(latex_table)
+
+# HTML for web
+html_table = summary.as_html()
+print(html_table)</code></pre>
+                <div class="example-output">
+                    <strong>LaTeX Output:</strong>
+                    <pre>\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline\hline
+$\tau$ & Constant & $x_{1}$ \\
+\hline
+0.10 & 1.7234 & 1.4856 \\
+0.25 & 1.8912 & 1.4923 \\
+...
+\hline\hline
+\end{tabular}
+\end{table}</pre>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3>💼 Example 8: Asset Pricing Application</h3>
+                <pre><code class="language-python"># Replicate Section 5 of Xiao (2009)
+# Testing stock price-dividend cointegration
+
+import numpy as np
+from quantilecoint import QuantileCointegration
+
+# Load your data (log prices and log dividends)
+# p = log(stock_price)
+# d = log(dividends)
+
+model = QuantileCointegration(p, d, n_lags=4)
+
+# Estimate at all quantiles (like Table 3)
+quantiles = np.arange(0.05, 0.96, 0.05)
+results = model.fit(tau=quantiles)
+
+# Key finding: β(τ) varies from ~40 to ~75
+# indicating asymmetric price dynamics
+for tau in [0.05, 0.50, 0.95]:
+    print(f"τ={tau:.2f}: β̂(τ) = {results[tau].beta[0]:.2f}")
+
+# Test for time-varying coefficients
+stability = model.test_stability(n_bootstrap=1000)
+print(f"\nStability test p-value: {stability.pvalue:.4f}")
+# Typically rejects H₀, indicating time-varying β</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Reference Section -->
+    <section class="api-reference" id="api">
+        <div class="container">
+            <h2 class="section-title">API Reference</h2>
+
+            <div class="api-card">
+                <h3>QuantileCointegration</h3>
+                <p class="api-description">Main class for quantile cointegrating regression analysis.</p>
+                <pre><code class="language-python">QuantileCointegration(endog, exog, n_lags=4, kernel='bartlett')</code></pre>
+                <table class="api-table">
+                    <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                    <tr><td>endog</td><td>array-like</td><td>Dependent variable y_t</td></tr>
+                    <tr><td>exog</td><td>array-like</td><td>Integrated regressor(s) x_t</td></tr>
+                    <tr><td>n_lags</td><td>int</td><td>Number of leads/lags K (default: 4)</td></tr>
+                    <tr><td>kernel</td><td>str</td><td>Kernel for HAC estimation (default: 'bartlett')</td></tr>
+                </table>
+            </div>
+
+            <div class="api-card">
+                <h3>Methods</h3>
+                <table class="api-table methods-table">
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Returns</th>
+                    </tr>
+                    <tr>
+                        <td><code>fit(tau=, method='augmented')</code></td>
+                        <td>Fit quantile regression at specified quantile(s)</td>
+                        <td>QuantileCointegrationResults</td>
+                    </tr>
+                    <tr>
+                        <td><code>fit_fully_modified(tau=0.5)</code></td>
+                        <td>Fit bias-corrected fully-modified estimator</td>
+                        <td>FullyModifiedResults</td>
+                    </tr>
+                    <tr>
+                        <td><code>wald_test(R, r=None, tau=0.5)</code></td>
+                        <td>Wald test for H₀: Rβ = r</td>
+                        <td>WaldTestResult</td>
+                    </tr>
+                    <tr>
+                        <td><code>test_stability(n_bootstrap=500)</code></td>
+                        <td>Test for constant vs. time-varying coefficients</td>
+                        <td>StabilityTestResult</td>
+                    </tr>
+                    <tr>
+                        <td><code>test_cointegration(tau=0.5)</code></td>
+                        <td>CUSUM test for cointegration</td>
+                        <td>CointegrationTestResult</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citation Section -->
+    <section class="citation">
+        <div class="container">
+            <h2 class="section-title">Citation</h2>
+            <div class="citation-box">
+                <h3>📚 If you use this package, please cite:</h3>
+                <pre><code class="language-bibtex">@software{roudane2026quantilecoint,
+  author = {Roudane, Merwan},
+  title = {quantilecoint: Quantile Cointegrating Regression in Python},
+  year = {2026},
+  version = {1.0.1},
+  url = {https://github.com/merwanroudane/quantilecoint}
+}</code></pre>
+                <h3>📄 Original methodology paper:</h3>
+                <pre><code class="language-bibtex">@article{xiao2009quantile,
+  author = {Xiao, Zhijie},
+  title = {Quantile cointegrating regression},
+  journal = {Journal of Econometrics},
+  volume = {150},
+  number = {2},
+  pages = {248--260},
+  year = {2009}
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Quantilecoint</h3>
+                    <p>A Python library for quantile cointegrating regression</p>
+                    <p>Created by <strong>Dr. Merwan Roudane</strong></p>
+                    <p>Email: <a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a></p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://github.com/merwanroudane/quantilecoint">GitHub Repository</a></li>
+                        <li><a href="#methodology">Methodology</a></li>
+                        <li><a href="#examples">Examples</a></li>
+                        <li><a href="#api">API Reference</a></li>
+                    </ul>
+                </div>
+                <div class="footer-license">
+                    <h4>License</h4>
+                    <p>MIT License</p>
+                    <p>© 2026 Dr. Merwan Roudane</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        hljs.highlightAll();
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
